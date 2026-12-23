@@ -1,0 +1,157 @@
+:root {
+  --bg-1: #fff1f5;
+  --bg-2: #f6e9fb;
+  --card: #ffffff;
+  --ink: #3d1f2e;
+  --muted: #8c6676;
+  --pink: #ec5a8a;
+  --pink-soft: #fbe6ee;
+  --lilac: #a78fbb;
+  --mint: #7fcfb3;
+  --radius: 24px;
+  --shadow: 0 10px 30px rgba(236, 90, 138, 0.12);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Nunito", system-ui, sans-serif;
+  color: var(--ink);
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--bg-1), var(--bg-2));
+  padding: 32px 20px;
+}
+
+h1, h2 { font-family: "Fraunces", Georgia, serif; font-weight: 500; }
+
+.dashboard { max-width: 1000px; margin: 0 auto; }
+
+.top { margin-bottom: 24px; }
+.eyebrow { color: var(--muted); font-size: 14px; margin-bottom: 4px; }
+.top h1 { font-size: 34px; }
+
+/* Category boxes, side by side */
+.categories {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.category {
+  display: block;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  border-top: 6px solid var(--pink);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.category:hover { transform: translateY(-4px); box-shadow: 0 14px 34px rgba(236, 90, 138, 0.2); }
+.category.university { border-top-color: var(--lilac); }
+.category.office { border-top-color: var(--mint); }
+
+.category-icon { font-size: 26px; display: block; margin-bottom: 10px; }
+.category h2 { font-size: 20px; margin-bottom: 8px; }
+.count { color: var(--muted); margin-bottom: 14px; }
+.count span { font-family: "Fraunces", serif; font-size: 36px; color: var(--ink); margin-right: 4px; }
+.view { font-size: 14px; font-weight: 700; color: var(--pink); }
+
+/* Lower row */
+.row {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 20px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+}
+.card h2 { font-size: 24px; margin-bottom: 20px; }
+.muted { color: var(--muted); }
+
+/* Your day so far */
+.day-top { display: flex; align-items: center; gap: 24px; margin-bottom: 24px; }
+
+.ring {
+  --percent: 0;
+  width: 110px;
+  height: 110px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(var(--pink) calc(var(--percent) * 1%), var(--pink-soft) 0);
+}
+.ring::before {
+  content: "";
+  grid-area: 1 / 1;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: var(--card);
+}
+.ring-text {
+  grid-area: 1 / 1;
+  z-index: 1;
+  font-family: "Fraunces", serif;
+  font-size: 26px;
+}
+
+.done { font-family: "Fraunces", serif; font-size: 22px; margin-bottom: 4px; }
+
+.bar-row { margin-bottom: 14px; }
+.bar-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.bar { height: 10px; border-radius: 999px; background: var(--pink-soft); overflow: hidden; }
+.fill { height: 100%; width: calc(var(--value, 0) * 1%); border-radius: 999px; transition: width 0.5s ease; }
+.fill.pink { background: var(--pink); }
+.fill.lilac { background: var(--lilac); }
+.fill.mint { background: var(--mint); }
+
+/* Note to self */
+.note { background: linear-gradient(160deg, #fff7fa, #f8eefc); display: flex; flex-direction: column; }
+blockquote {
+  font-family: "Fraunces", serif;
+  font-size: 20px;
+  line-height: 1.5;
+  padding: 16px 18px;
+  background: #fff;
+  border-left: 5px solid var(--pink);
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+#note-author { margin-bottom: 18px; font-size: 14px; }
+
+button {
+  margin-top: auto;
+  align-self: flex-start;
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  background: var(--pink);
+  border: none;
+  border-radius: 999px;
+  padding: 10px 22px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+button:hover { background: #d9467a; }
+button:active { transform: scale(0.97); }
+
+/* Phones and tablets */
+@media (max-width: 800px) {
+  .categories, .row { grid-template-columns: 1fr; }
+  .top h1 { font-size: 28px; }
+}
